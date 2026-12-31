@@ -20,7 +20,7 @@ function go(){let code=document.getElementById('code').value;localStorage.code=c
 ws=new WebSocket((location.protocol=='https:'?'wss://':'ws://')+location.host+'/?code='+code+'&role=phone');
 ws.onopen=()=>document.getElementById('st').textContent='מחובר, מחכה למחשב';
 ws.onmessage=e=>{let apps=JSON.parse(e.data);document.getElementById('login').style.display='none';
-document.getElementById('grid').innerHTML=apps.map(a=>'<div class=app data-a="'+a.replace(/"/g,'')+'" onclick="ws.send(this.dataset.a)"><img src="'+icon(a)+'" onerror="this.style.display=\'none\'"></div>').join('')}}
+document.getElementById('grid').innerHTML=apps.map(a=>'<div class=app data-a="'+a.replace(/"/g,'')+'" onclick="ws.send(this.dataset.a)"><img src="'+icon(a)+'"></div>').join('')}}
 if(localStorage.code)document.getElementById('code').value=localStorage.code;
 </script></body></html>`;
 const server=http.createServer((req,res)=>{res.setHeader('content-type','text/html; charset=utf-8');res.end(html)});
